@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni Yazdım...</title>
+    <style>
+        /* Videodaki gibi karanlık ve estetik arka plan */
+        body {
+            background-color: #050505;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Giriş Butonu - Tarayıcıların müzik engeli için şart */
+        #entry-button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            color: #ff69b4;
+            background: transparent;
+            border: 2px solid #ff69b4;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #ff69b4;
+            transition: 0.5s;
+            z-index: 10;
+        }
+
+        #entry-button:hover {
+            background: #ff69b4;
+            color: white;
+            box-shadow: 0 0 30px #ff69b4;
+        }
+
+        .main-content {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        /* Videodaki Parlayan Çiçeklerin Kodlaması */
+        .flower-garden {
+            position: relative;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        .flower {
+            position: relative;
+            margin: 0 15px;
+            animation: bloom 4s ease-out forwards;
+        }
+
+        .stem {
+            width: 4px;
+            height: 150px;
+            background: linear-gradient(to top, #1a3a16, #4caf50);
+            border-radius: 2px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 10px;
+            background: #2d5a27;
+            border-radius: 50%;
+            bottom: 50px;
+        }
+
+        .petal {
+            position: absolute;
+            top: -25px;
+            left: -18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom right;
+            filter: blur(1px);
+        }
+
+        /* Neon Renkleri */
+        .f1 .petal { background: #ff1493; box-shadow: 0 0 20px #ff1493; }
+        .f2 .petal { background: #00bfff; box-shadow: 0 0 20px #00bfff; left: -10px; }
+        .f3 .petal { background: #ff69b4; box-shadow: 0 0 20px #ff69b4; }
+
+        .p2 { transform: rotate(72deg); opacity: 0.8; }
+        .p3 { transform: rotate(144deg); opacity: 0.9; }
+        .p4 { transform: rotate(216deg); opacity: 0.8; }
+        .p5 { transform: rotate(288deg); opacity: 0.9; }
+
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        #love-text {
+            color: white;
+            margin-top: 30px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px #ff69b4;
+            animation: fadeIn 3s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="entry-button">Sana Bir Hediyem Var... ❤️</button>
+
+    <div class="main-content" id="content">
+        <div class="flower-garden">
+            <div class="flower f1">
+                <div class="petal"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div>
+                <div class="stem"></div>
+            </div>
+            <div class="flower f2" style="animation-delay: 1s;">
+                <div class="petal"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4"></div><div class="petal p5"></div>
+                <div class="stem" style="height: 200px;"></div>
+            </div>
+            <div class="flower f3" style="animation-delay: 2s;">
+                <div class="petal"></div><div class="petal p2"></div><div class="petal p3"></div><div class="petal p4 ="></div><div class="petal p5"></div>
+                <div class="stem"></div>
+            </div>
+        </div>
+        <h2 id="love-text">Müslüm Gürses - Seni Yazdım</h2>
+    </div>
+
+    <audio id="audio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.getElementById('entry-button').addEventListener('click', function() {
+            this.style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            var music = document.getElementById('audio');
+            music.play();
+        });
+    </script>
+</body>
+</html>
